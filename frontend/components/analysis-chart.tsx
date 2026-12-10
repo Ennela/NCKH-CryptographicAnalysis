@@ -1,6 +1,6 @@
 "use client";
 
-import EChart, { CHART_THEME } from "@/components/echart";
+import EChart, { useChartTheme } from "@/components/echart";
 import type { IndicatorPoint } from "@/lib/api";
 import { formatAxisTime } from "@/lib/format";
 
@@ -10,15 +10,17 @@ import { formatAxisTime } from "@/lib/format";
  * 4) MACD line, signal line and histogram.
  */
 export default function AnalysisChart({ points, timeframe }: { points: IndicatorPoint[]; timeframe: string }) {
+  const CHART_THEME = useChartTheme();
+  const c = CHART_THEME.colors;
   const labels = points.map((p) => formatAxisTime(p.ts, timeframe));
   const candles = points.map((p) => [p.open, p.close, p.low, p.high]);
   const volumes = points.map((p) => ({
     value: p.volume,
-    itemStyle: { color: p.close >= p.open ? "rgba(16,185,129,0.55)" : "rgba(244,63,94,0.55)" },
+    itemStyle: { color: p.close >= p.open ? c.upSoft : c.downSoft },
   }));
   const hist = points.map((p) => ({
     value: p.macd_hist,
-    itemStyle: { color: (p.macd_hist ?? 0) >= 0 ? "#10B981" : "#F43F5E" },
+    itemStyle: { color: (p.macd_hist ?? 0) >= 0 ? c.up : c.down },
   }));
 
   // Pane layout (percent of height): price 0–46, volume 50–60, RSI 65–78, MACD 83–94.
@@ -42,7 +44,7 @@ export default function AnalysisChart({ points, timeframe }: { points: Indicator
     gridIndex,
     scale: true,
     name,
-    nameTextStyle: { color: "#94A3B8", fontSize: 11, align: "left" },
+    nameTextStyle: { color: c.label, fontSize: 11, align: "left" },
     splitNumber: 2,
     axisLine: CHART_THEME.axisLine,
     axisLabel: CHART_THEME.axisLabel,
@@ -56,7 +58,7 @@ export default function AnalysisChart({ points, timeframe }: { points: Indicator
     legend: {
       top: 0,
       right: 24,
-      textStyle: { color: "#CBD5E1", fontSize: 11 },
+      textStyle: { color: c.legend, fontSize: 11 },
       data: ["Nến OHLC", "SMA 20", "SMA 50", "RSI 14", "MACD", "Signal"],
     },
     tooltip: { trigger: "axis", axisPointer: { type: "cross" }, ...CHART_THEME.tooltip },
@@ -71,31 +73,31 @@ export default function AnalysisChart({ points, timeframe }: { points: Indicator
     ],
     dataZoom: [
       { type: "inside", xAxisIndex: [0, 1, 2, 3], start: 40, end: 100 },
-      { type: "slider", xAxisIndex: [0, 1, 2, 3], start: 40, end: 100, bottom: 0, height: 18, borderColor: "#475569", textStyle: { color: "#94A3B8" } },
+      { type: "slider", xAxisIndex: [0, 1, 2, 3], start: 40, end: 100, bottom: 0, height: 18, borderColor: c.axis, textStyle: { color: c.label } },
     ],
     series: [
       {
         name: "Nến OHLC",
         type: "candlestick",
         data: candles,
-        itemStyle: { color: "#10B981", color0: "#F43F5E", borderColor: "#10B981", borderColor0: "#F43F5E" },
+        itemStyle: { color: c.up, color0: c.down, borderColor: c.up, borderColor0: c.down },
       },
-      line("SMA 20", points.map((p) => p.sma_20), "#3B82F6", 0),
-      line("SMA 50", points.map((p) => p.sma_50), "#F59E0B", 0),
+      line("SMA 20", points.map((p) => p.sma_20), c.blue, 0),
+      line("SMA 50", points.map((p) => p.sma_50), c.amber, 0),
       { name: "Khối lượng", type: "bar", xAxisIndex: 1, yAxisIndex: 1, data: volumes },
       {
-        ...line("RSI 14", points.map((p) => p.rsi_14), "#A78BFA", 2),
+        ...line("RSI 14", points.map((p) => p.rsi_14), c.purple, 2),
         markLine: {
           silent: true,
           symbol: "none",
-          label: { color: "#94A3B8", fontSize: 10 },
-          lineStyle: { color: "#64748B", type: "dashed" },
+          label: { color: c.label, fontSize: 10 },
+          lineStyle: { color: c.neutral, type: "dashed" },
           data: [{ yAxis: 70 }, { yAxis: 30 }],
         },
       },
       { name: "Histogram", type: "bar", xAxisIndex: 3, yAxisIndex: 3, data: hist },
-      line("MACD", points.map((p) => p.macd), "#3B82F6", 3),
-      line("Signal", points.map((p) => p.macd_signal), "#F59E0B", 3),
+      line("MACD", points.map((p) => p.macd), c.blue, 3),
+      line("Signal", points.map((p) => p.macd_signal), c.amber, 3),
     ],
   };
 

@@ -50,3 +50,8 @@ Kiểm tra và sửa lỗi format/styles:
 ```bash
 npm run lint
 ```
+
+### 6. Giao diện sáng / tối
+- Nút mặt trời/mặt trăng ở góc phải thanh menu để chuyển theme; lựa chọn được lưu trong `localStorage`. Mặc định là giao diện tối.
+- Mở thẳng giao diện sáng bằng tham số URL, ví dụ `http://localhost:3000/analysis?theme=light` (dùng `?theme=dark` để quay lại).
+- Màu giao diện khai báo bằng biến CSS trong `app/globals.css` (`:root` = sáng, `.dark` = tối); màu biểu đồ ECharts nằm trong `components/echart.tsx` (`PALETTES`).

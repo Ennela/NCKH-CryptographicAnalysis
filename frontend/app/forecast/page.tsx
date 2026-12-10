@@ -209,12 +209,12 @@ function ChartPanel(props: {
     <section className="panel flex flex-col gap-3 p-5 xl:row-span-2">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-[25px] font-bold text-white">Biểu đồ dự đoán</h2>
-          <p className="text-xs text-slate-400">{ticker} · khung {timeframeLabel(timeframe)} · {history.length} nến gần nhất</p>
+          <h2 className="text-[25px] font-bold text-fg">Biểu đồ dự đoán</h2>
+          <p className="text-xs text-fg-3">{ticker} · khung {timeframeLabel(timeframe)} · {history.length} nến gần nhất</p>
         </div>
         <ForecastLegend />
       </div>
-      {forecastError && <div className="rounded border border-down/40 bg-down/10 px-3 py-2 text-sm text-rose-200">{forecastError}</div>}
+      {forecastError && <div className="rounded border border-down/40 bg-down/10 px-3 py-2 text-sm text-rose-700 dark:text-rose-200">{forecastError}</div>}
       <div className="h-[560px] xl:h-[680px]">
         {loading ? (
           <StateBox kind="loading" message={`Đang tải dữ liệu ${ticker}…`} height="h-full" />
@@ -242,15 +242,15 @@ function EvaluationPanel({ registry, modelsError, name }: { registry?: ModelInfo
   return (
     <section className="panel flex flex-col gap-3 p-5">
       <div>
-        <h2 className="text-[25px] font-bold text-white">Đánh giá Mô hình</h2>
+        <h2 className="text-[25px] font-bold text-fg">Đánh giá Mô hình</h2>
         <p className="text-sm text-muted">Trên tập dữ liệu kiểm thử (Test set)</p>
       </div>
       {modelsError ? (
         <p className="text-sm text-down">Không đọc được MLflow Registry: {modelsError}</p>
       ) : !registry ? (
-        <p className="text-sm text-slate-400">Chưa có <span className="font-mono">{name}</span> trong Registry.</p>
+        <p className="text-sm text-fg-3">Chưa có <span className="font-mono">{name}</span> trong Registry.</p>
       ) : !m ? (
-        <p className="text-sm text-slate-400">Run huấn luyện không ghi MAE/RMSE/MAPE.</p>
+        <p className="text-sm text-fg-3">Run huấn luyện không ghi MAE/RMSE/MAPE.</p>
       ) : (
         <>
           <MetricRow label="Root Mean Sq. Error (RMSE)" value={formatNum(m.rmse, 4)} note={vsNaive(m.rmse, m.naive_rmse)} />
@@ -261,7 +261,7 @@ function EvaluationPanel({ registry, modelsError, name }: { registry?: ModelInfo
             value={m.directional_accuracy === null ? "—" : `${formatNum(m.directional_accuracy * 100, 1)}%`}
             note="Tỷ lệ đoán đúng chiều tăng/giảm"
           />
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[11px] text-fg-4">
             {registry.model_name} · v{registry.version} · cập nhật {formatDate(registry.last_updated)}
           </p>
         </>
@@ -279,17 +279,17 @@ function SummaryPanel({ model, history, forecast, assetClass }: { model: ModelNa
 
   return (
     <section className="panel flex flex-col gap-3 p-5">
-      <h2 className="text-[25px] font-bold text-white">Tóm tắt thuật toán</h2>
+      <h2 className="text-[25px] font-bold text-fg">Tóm tắt thuật toán</h2>
       <div className="metric-box space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-semibold text-white">{info.name}</span>
+          <span className="font-semibold text-fg">{info.name}</span>
           <Badge tone="slate">{info.family}</Badge>
         </div>
-        <p className="text-sm leading-relaxed text-slate-300">{info.summary}</p>
-        {info.caveat && <p className="text-xs text-amber-300">Lưu ý: {info.caveat}</p>}
+        <p className="text-sm leading-relaxed text-fg-2">{info.summary}</p>
+        {info.caveat && <p className="text-xs text-amber-700 dark:text-amber-300">Lưu ý: {info.caveat}</p>}
       </div>
       <div className="metric-box space-y-2">
-        <h3 className="font-semibold text-white">Phân tích chuyên sâu:</h3>
+        <h3 className="font-semibold text-fg">Phân tích chuyên sâu:</h3>
         {move !== null && (
           <p className={`text-sm ${move >= 0 ? "text-up" : "text-down"}`}>
             • Mô hình dự báo giá {move >= 0 ? "tăng" : "giảm"} {formatPct(Math.abs(move)).replace("+", "")} sau {forecast?.predictions.length} bước
@@ -299,7 +299,7 @@ function SummaryPanel({ model, history, forecast, assetClass }: { model: ModelNa
         {insights.map((item) => (
           <p key={item.text} className={`text-sm ${TONE_CLASS[item.tone]}`}>• {item.text}</p>
         ))}
-        {!forecast && <p className="text-xs text-slate-500">Bấm “Tiến hành dự báo” để thêm nhận định về kết quả dự báo.</p>}
+        {!forecast && <p className="text-xs text-fg-4">Bấm “Tiến hành dự báo” để thêm nhận định về kết quả dự báo.</p>}
       </div>
     </section>
   );
@@ -362,12 +362,12 @@ function ComparisonTable({ models, ticker, timeframe }: { models: ModelInfo[]; t
             const ratio = ratios[i];
             return (
               <tr key={key}>
-                <td className="font-semibold text-white">
+                <td className="font-semibold text-fg">
                   {MODEL_INFO[key].name} {ratio !== null && ratio === best && <Badge tone="green">Tốt nhất</Badge>}
                 </td>
-                <td className="text-slate-400">{info ? `v${info.version}` : "chưa huấn luyện"}</td>
+                <td className="text-fg-3">{info ? `v${info.version}` : "chưa huấn luyện"}</td>
                 <td className="text-right font-mono">{formatNum(m?.rmse, 4)}</td>
-                <td className="text-right font-mono text-slate-400">{formatNum(m?.naive_rmse, 4)}</td>
+                <td className="text-right font-mono text-fg-3">{formatNum(m?.naive_rmse, 4)}</td>
                 <td className={`text-right font-mono ${ratio === null ? "" : ratio < 1 ? "text-up" : "text-down"}`}>{formatNum(ratio, 3)}</td>
                 <td className="text-right font-mono">{formatNum(m?.mae, 4)}</td>
                 <td className="text-right font-mono">{m ? `${formatNum(m.mape, 3)}%` : "—"}</td>

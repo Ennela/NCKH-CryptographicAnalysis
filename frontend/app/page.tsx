@@ -74,13 +74,13 @@ export default function OverviewPage() {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         {FLOW.map(({ href, icon: Icon, title, text }) => (
           <Link key={title} href={href} className="panel group flex flex-col gap-2 p-4 transition-colors hover:border-accentSoft">
-            <div className="flex items-center justify-between text-white">
+            <div className="flex items-center justify-between text-fg">
               <span className="flex items-center gap-2 font-semibold">
                 <Icon className="h-5 w-5 text-accentSoft" /> {title}
               </span>
-              <ArrowRight className="h-4 w-4 text-slate-500 transition-transform group-hover:translate-x-1 group-hover:text-accentSoft" />
+              <ArrowRight className="h-4 w-4 text-fg-4 transition-transform group-hover:translate-x-1 group-hover:text-accentSoft" />
             </div>
-            <p className="text-xs leading-relaxed text-slate-400">{text}</p>
+            <p className="text-xs leading-relaxed text-fg-3">{text}</p>
           </Link>
         ))}
       </div>
@@ -114,7 +114,7 @@ export default function OverviewPage() {
               label="Job thành công (20 gần nhất)"
               value={loading ? "…" : jobSuccess === null ? "—" : `${formatNum(jobSuccess, 0)}%`}
               hint={jobs === null ? "Không đọc được ops.job_log" : `${finishedJobs.length} job đã kết thúc`}
-              icon={<DownloadCloud className="h-5 w-5 text-purple-300" />}
+              icon={<DownloadCloud className="h-5 w-5 text-purple-700 dark:text-purple-300" />}
             />
           </div>
 
@@ -149,10 +149,10 @@ export default function OverviewPage() {
                 <tbody>
                   {daily.map((s) => (
                     <tr key={s.ticker}>
-                      <td className="font-bold text-white">{s.ticker}</td>
+                      <td className="font-bold text-fg">{s.ticker}</td>
                       <td><AssetBadge assetClass={s.asset_class} /></td>
                       <td className="text-right font-mono">{formatPrice(s.last_close, s.asset_class)}</td>
-                      <td className="text-slate-400">{formatDate(s.last_ts)}</td>
+                      <td className="text-fg-3">{formatDate(s.last_ts)}</td>
                       <td className="text-right font-mono text-down">{formatPrice(s.lowest_low, s.asset_class)}</td>
                       <td className="text-right font-mono text-up">{formatPrice(s.highest_high, s.asset_class)}</td>
                       <td className={`text-right font-mono ${(s.change_pct ?? 0) >= 0 ? "text-up" : "text-down"}`}>{formatPct(s.change_pct)}</td>
@@ -167,7 +167,7 @@ export default function OverviewPage() {
               </table>
             )}
           </Panel>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-fg-4">
             Giá cổ phiếu VN tính theo nghìn đồng (đơn vị của nguồn vnstock); giá crypto tính theo USDT.
           </p>
         </>

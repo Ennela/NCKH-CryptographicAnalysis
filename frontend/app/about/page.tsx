@@ -33,15 +33,15 @@ export default function AboutPage() {
       />
 
       <Panel title="Đề tài">
-        <p className="text-sm leading-relaxed text-slate-200">{PROJECT_TITLE}</p>
+        <p className="text-sm leading-relaxed text-fg">{PROJECT_TITLE}</p>
         <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
           <div>
-            <dt className="text-slate-400">Đơn vị</dt>
-            <dd className="font-semibold text-white">{FACULTY}</dd>
+            <dt className="text-fg-3">Đơn vị</dt>
+            <dd className="font-semibold text-fg">{FACULTY}</dd>
           </div>
           <div>
-            <dt className="text-slate-400">Giảng viên hướng dẫn</dt>
-            <dd className="font-semibold text-white">{SUPERVISOR}</dd>
+            <dt className="text-fg-3">Giảng viên hướng dẫn</dt>
+            <dd className="font-semibold text-fg">{SUPERVISOR}</dd>
           </div>
         </dl>
       </Panel>
@@ -61,12 +61,12 @@ export default function AboutPage() {
             {MEMBERS.map((member, index) => (
               <tr key={member.studentId}>
                 <td>{index + 1}</td>
-                <td className="font-semibold text-white">
+                <td className="font-semibold text-fg">
                   {member.name} {member.leader && <Badge tone="amber">Chủ nhiệm đề tài</Badge>}
                 </td>
                 <td className="font-mono text-xs">{member.studentId}</td>
                 <td>{member.className}</td>
-                <td className="text-slate-300">{member.work}</td>
+                <td className="text-fg-2">{member.work}</td>
               </tr>
             ))}
           </tbody>
@@ -78,8 +78,8 @@ export default function AboutPage() {
           <tbody>
             {STACK.map((row) => (
               <tr key={row.part}>
-                <td className="font-semibold text-white">{row.part}</td>
-                <td className="text-slate-300">{row.tech}</td>
+                <td className="font-semibold text-fg">{row.part}</td>
+                <td className="text-fg-2">{row.tech}</td>
               </tr>
             ))}
           </tbody>
