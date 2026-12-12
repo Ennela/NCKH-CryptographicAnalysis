@@ -209,16 +209,16 @@ function StatsTable({
                 onClick={() => onSelect(s.ticker)}
                 className={`cursor-pointer ${s.ticker === selected ? "!bg-accent/15" : ""}`}
               >
-                <td className="font-bold text-white">{s.ticker}</td>
+                <td className="font-bold text-fg">{s.ticker}</td>
                 <td><AssetBadge assetClass={s.asset_class} /></td>
                 <td className="text-right font-mono">{formatNum(s.bars, 0)}</td>
-                <td className="text-slate-400">{formatDate(s.first_ts)} – {formatDate(s.last_ts)}</td>
+                <td className="text-fg-3">{formatDate(s.first_ts)} – {formatDate(s.last_ts)}</td>
                 <td className="text-right font-mono text-down">{formatPrice(s.lowest_low, s.asset_class)}</td>
                 <td className="text-right font-mono text-up">{formatPrice(s.highest_high, s.asset_class)}</td>
                 <td className="text-right font-mono">
-                  {formatPrice(s.mean_close, s.asset_class)} <span className="text-slate-500">± {formatNum(s.std_close)}</span>
+                  {formatPrice(s.mean_close, s.asset_class)} <span className="text-fg-4">± {formatNum(s.std_close)}</span>
                 </td>
-                <td className="text-right font-mono text-white">{formatPrice(s.last_close, s.asset_class)}</td>
+                <td className="text-right font-mono text-fg">{formatPrice(s.last_close, s.asset_class)}</td>
                 <td className={`text-right font-mono ${(s.change_pct ?? 0) >= 0 ? "text-up" : "text-down"}`}>{formatPct(s.change_pct)}</td>
                 <td className="text-right font-mono">{formatVolume(s.mean_volume)}</td>
                 <td className="text-right font-mono">{formatVolume(s.max_volume)}</td>
@@ -268,7 +268,7 @@ function IndicatorSidebar({ points, stats, timeframe }: { points: IndicatorPoint
 
       <Panel title="Diễn giải tự động" bodyClassName="p-4">
         {insights.length === 0 ? (
-          <p className="text-sm text-slate-400">Chưa đủ dữ liệu để diễn giải.</p>
+          <p className="text-sm text-fg-3">Chưa đủ dữ liệu để diễn giải.</p>
         ) : (
           <ul className="space-y-2 text-sm">
             {insights.map((item) => (
@@ -276,7 +276,7 @@ function IndicatorSidebar({ points, stats, timeframe }: { points: IndicatorPoint
             ))}
           </ul>
         )}
-        <p className="mt-3 text-[11px] text-slate-500">Quy tắc phân tích kỹ thuật cơ bản, chỉ mang tính minh họa — không phải khuyến nghị đầu tư.</p>
+        <p className="mt-3 text-[11px] text-fg-4">Quy tắc phân tích kỹ thuật cơ bản, chỉ mang tính minh họa — không phải khuyến nghị đầu tư.</p>
       </Panel>
     </div>
   );
@@ -304,7 +304,7 @@ function RecentTable({ points, timeframe, assetClass }: { points: IndicatorPoint
         <tbody>
           {rows.map((p) => (
             <tr key={p.ts}>
-              <td className="font-mono text-xs text-slate-400">{formatDate(p.ts, timeframe === "1h")}</td>
+              <td className="font-mono text-xs text-fg-3">{formatDate(p.ts, timeframe === "1h")}</td>
               <td className="text-right font-mono">{formatPrice(p.open, assetClass)}</td>
               <td className="text-right font-mono text-up">{formatPrice(p.high, assetClass)}</td>
               <td className="text-right font-mono text-down">{formatPrice(p.low, assetClass)}</td>

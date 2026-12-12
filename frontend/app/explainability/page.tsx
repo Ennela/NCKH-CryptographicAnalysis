@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiError, describeApiError, fetchExplain, type ExplainResponse, type ModelName, type Timeframe } from "@/lib/api";
 import { formatDate, formatNum, timeframeLabel } from "@/lib/format";
 import { useSymbols } from "@/lib/use-symbols";
-import EChart, { CHART_THEME } from "@/components/echart";
+import EChart, { useChartTheme } from "@/components/echart";
 import { Badge, Field, FilterBar, MetricRow, PageHeader, Panel, StateBox } from "@/components/ui";
 
 const MODEL_OPTIONS: { value: ModelName; label: string }[] = [
@@ -160,6 +160,8 @@ export default function ExplainabilityPage() {
 
 function FeatureChart({ bars, method, unit }: { bars: Bar[]; method: string; unit: string }) {
   const axisName = method === "permutation_importance" ? `RMSE tăng thêm (${unit})` : "mean |SHAP|";
+  const CHART_THEME = useChartTheme();
+  const c = CHART_THEME.colors;
   const option = {
     backgroundColor: "transparent",
     tooltip: {
@@ -178,7 +180,7 @@ function FeatureChart({ bars, method, unit }: { bars: Bar[]; method: string; uni
       name: axisName,
       nameLocation: "middle",
       nameGap: 26,
-      nameTextStyle: { color: "#94A3B8", fontSize: 11 },
+      nameTextStyle: { color: c.label, fontSize: 11 },
       axisLine: CHART_THEME.axisLine,
       axisLabel: CHART_THEME.axisLabel,
       splitLine: CHART_THEME.splitLine,
@@ -189,8 +191,8 @@ function FeatureChart({ bars, method, unit }: { bars: Bar[]; method: string; uni
         name: axisName,
         type: "bar",
         // A negative RMSE increase means shuffling the feature did not hurt: shown in grey.
-        data: bars.map((b) => ({ value: b.value, itemStyle: { color: b.value < 0 ? "#64748B" : "#3B82F6", borderRadius: [0, 4, 4, 0] } })),
-        label: { show: true, position: "right", color: "#CBD5E1", fontSize: 11, formatter: (p: { value: number }) => Number(p.value).toPrecision(3) },
+        data: bars.map((b) => ({ value: b.value, itemStyle: { color: b.value < 0 ? c.neutral : c.blue, borderRadius: [0, 4, 4, 0] } })),
+        label: { show: true, position: "right", color: c.legend, fontSize: 11, formatter: (p: { value: number }) => Number(p.value).toPrecision(3) },
       },
     ],
   };
@@ -221,14 +223,14 @@ function CoefficientTable({ data }: { data: ExplainResponse }) {
             const significant = hasP && (f.p_value as number) < 0.05;
             return (
               <tr key={f.feature}>
-                <td className="font-mono font-semibold text-white">{f.feature}</td>
+                <td className="font-mono font-semibold text-fg">{f.feature}</td>
                 <td className="text-right font-mono">{formatNum(f.coefficient ?? f.importance, 4)}</td>
                 <td className="text-right font-mono">{formatNum(f.std_error, 4)}</td>
                 <td className="whitespace-nowrap text-right">
                   <span className="font-mono">{formatPValue(f.p_value)}</span>{" "}
                   {f.feature !== "sigma2" && hasP && <Badge tone={significant ? "green" : "slate"}>{significant ? "có ý nghĩa" : "không rõ"}</Badge>}
                 </td>
-                <td className="text-slate-400">{PARAM_MEANING[f.feature] ?? "Tham số của mô hình ARIMA."}</td>
+                <td className="text-fg-3">{PARAM_MEANING[f.feature] ?? "Tham số của mô hình ARIMA."}</td>
               </tr>
             );
           })}
@@ -254,8 +256,8 @@ function SummaryPanel({ data, unit }: { data: ExplainResponse | null; unit: stri
       <Panel title="Tóm tắt mô hình" bodyClassName="flex flex-col gap-2.5 p-4">
         <MetricRow label="Bậc (p, d, q)" value={data.order ? `(${data.order.join(", ")})` : "—"} />
         <MetricRow label="Số quan sát lịch sử" value={data.n_observations?.toLocaleString("vi-VN") ?? "—"} />
-        {note && <p className="text-xs leading-relaxed text-slate-300">{note}</p>}
-        <p className="text-[11px] text-slate-500">Artifact tạo lúc {formatDate(data.generated_at, true)}</p>
+        {note && <p className="text-xs leading-relaxed text-fg-2">{note}</p>}
+        <p className="text-[11px] text-fg-4">Artifact tạo lúc {formatDate(data.generated_at, true)}</p>
       </Panel>
     );
   }
@@ -263,7 +265,7 @@ function SummaryPanel({ data, unit }: { data: ExplainResponse | null; unit: stri
   return (
     <Panel title="Đặc trưng ảnh hưởng lớn nhất" bodyClassName="flex flex-col gap-2.5 p-4">
       {top.length === 0 ? (
-        <p className="text-sm text-slate-400">Chưa có dữ liệu.</p>
+        <p className="text-sm text-fg-3">Chưa có dữ liệu.</p>
       ) : (
         top.map((f, i) => <MetricRow key={f.name} label={`${i + 1}. ${f.name}`} value={f.value.toPrecision(4)} />)
       )}
@@ -274,19 +276,19 @@ function SummaryPanel({ data, unit }: { data: ExplainResponse | null; unit: stri
           note={`${data.n_repeats ?? "?"} lần xáo trộn mỗi đặc trưng`}
         />
       )}
-      {data && <p className="text-[11px] text-slate-500">Artifact tạo lúc {formatDate(data.generated_at, true)}</p>}
+      {data && <p className="text-[11px] text-fg-4">Artifact tạo lúc {formatDate(data.generated_at, true)}</p>}
     </Panel>
   );
 }
 
 function GuidePanel({ method }: { method: string }) {
   return (
-    <Panel title="Cách đọc kết quả" bodyClassName="space-y-2 p-4 text-sm leading-relaxed text-slate-300">
+    <Panel title="Cách đọc kết quả" bodyClassName="space-y-2 p-4 text-sm leading-relaxed text-fg-2">
       {method === "permutation_importance" ? (
         <>
           <p>Mỗi đặc trưng được xáo trộn giữa các chuỗi 7 bước của tập kiểm thử (giữ nguyên phân phối, phá vỡ liên hệ với giá cần dự báo), lặp lại vài lần với seed cố định. Cột là mức RMSE tăng thêm so với RMSE gốc: càng lớn, GRU càng phụ thuộc vào đặc trưng đó.</p>
           <p>Giá trị gần 0 hoặc âm (màu xám) nghĩa là xáo trộn đặc trưng gần như không làm dự báo kém đi, tức mô hình hầu như không dùng nó.</p>
-          <p className="text-xs text-slate-500">GRU dự báo phần hiệu chỉnh cộng vào giá đóng cửa gần nhất (residual), nên đặc trưng close thường chi phối.</p>
+          <p className="text-xs text-fg-4">GRU dự báo phần hiệu chỉnh cộng vào giá đóng cửa gần nhất (residual), nên đặc trưng close thường chi phối.</p>
         </>
       ) : method === "arima_coefficients" ? (
         <>
@@ -297,7 +299,7 @@ function GuidePanel({ method }: { method: string }) {
         <>
           <p>SHAP phân rã mỗi dự báo thành tổng đóng góp của từng đặc trưng. Giá trị mean |SHAP| là độ lớn đóng góp trung bình trên tập kiểm thử: càng lớn, đặc trưng càng chi phối dự báo.</p>
           <p>Với dữ liệu giá, các đặc trưng trễ (close_lag_*) và trung bình trượt thường đứng đầu: mô hình chủ yếu bám mức giá gần nhất, phù hợp với việc baseline Naive rất khó bị vượt qua.</p>
-          <p className="text-xs text-slate-500">XGBoost và Random Forest dùng chung phương pháp nên so sánh trực tiếp được với nhau.</p>
+          <p className="text-xs text-fg-4">XGBoost và Random Forest dùng chung phương pháp nên so sánh trực tiếp được với nhau.</p>
         </>
       )}
     </Panel>

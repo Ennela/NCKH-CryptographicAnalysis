@@ -95,12 +95,12 @@ function SourcesPanel() {
         <tbody>
           {SOURCES.map((s) => (
             <tr key={s.source}>
-              <td className="font-semibold text-white">{s.source}</td>
+              <td className="font-semibold text-fg">{s.source}</td>
               <td>{s.market}</td>
               <td>{s.timeframes}</td>
-              <td className="text-slate-400">{s.schedule}</td>
+              <td className="text-fg-3">{s.schedule}</td>
               <td className="font-mono text-xs">{s.symbols}</td>
-              <td className="text-xs text-slate-400">{s.note}</td>
+              <td className="text-xs text-fg-3">{s.note}</td>
             </tr>
           ))}
         </tbody>
@@ -116,8 +116,8 @@ function CleaningPanel() {
         {CLEANING_STEPS.map((step, i) => (
           <li key={step.title} className="flex flex-col items-center">
             <div className="metric-box w-full">
-              <div className="font-semibold text-white">{step.title}</div>
-              <p className="mt-1 text-sm leading-relaxed text-slate-300">{step.detail}</p>
+              <div className="font-semibold text-fg">{step.title}</div>
+              <p className="mt-1 text-sm leading-relaxed text-fg-2">{step.detail}</p>
             </div>
             {i < CLEANING_STEPS.length - 1 && <ArrowDown className="my-1 h-4 w-4 text-accentSoft" />}
           </li>
@@ -143,22 +143,22 @@ function ScalingPanel() {
             <tbody>
               {SCALING.map((s) => (
                 <tr key={s.model}>
-                  <td className="font-semibold text-white">{s.model}</td>
+                  <td className="font-semibold text-fg">{s.model}</td>
                   <td>{s.method}</td>
-                  <td className="text-slate-400">{s.fit}</td>
+                  <td className="text-fg-3">{s.fit}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <div className="metric-box space-y-1.5 text-sm text-slate-300">
-          <div className="font-semibold text-white">Quy tắc chống rò rỉ dữ liệu (look-ahead)</div>
+        <div className="metric-box space-y-1.5 text-sm text-fg-2">
+          <div className="font-semibold text-fg">Quy tắc chống rò rỉ dữ liệu (look-ahead)</div>
           <p>• Chia tập theo thời gian, không xáo trộn: train 70% · validation 15% · test 15%.</p>
           <p>• Scaler chỉ học (fit) trên tập train; validation/test chỉ được transform.</p>
           <p>• Mọi đặc trưng (lag, SMA, RSI, MACD…) dùng cửa sổ trượt về quá khứ.</p>
           <p>• Thí nghiệm đọc snapshot bất biến có fingerprint SHA-256, không đọc DB đang chạy.</p>
         </div>
-        <p className="text-xs text-slate-500">
+        <p className="text-xs text-fg-4">
           Z-score: x′ = (x − μ_train) / σ_train · Min-Max: x′ = (x − min_train) / (max_train − min_train)
         </p>
       </div>
@@ -229,10 +229,10 @@ function QualityPanel() {
           <tbody>
             {rows.map((r) => (
               <tr key={r.ticker}>
-                <td className="font-bold text-white">{r.ticker}</td>
+                <td className="font-bold text-fg">{r.ticker}</td>
                 <td><AssetBadge assetClass={r.asset_class} /></td>
                 <td className="text-right font-mono">{formatNum(r.bars, 0)}</td>
-                <td className="text-right font-mono text-slate-400">{formatNum(r.expected_bars, 0)}</td>
+                <td className="text-right font-mono text-fg-3">{formatNum(r.expected_bars, 0)}</td>
                 <td className={`text-right font-mono ${r.missing_bars > 0 ? "text-forecast" : ""}`}>{formatNum(r.missing_bars, 0)}</td>
                 <td>
                   <div className="flex items-center gap-2">
@@ -250,7 +250,7 @@ function QualityPanel() {
                   {r.last_pipeline_check ? (
                     <PipelineCheckCell check={r.last_pipeline_check} />
                   ) : (
-                    <span className="text-slate-500" title="Dữ liệu nạp bằng import snapshot / backfill, chưa qua clean_and_store_task">
+                    <span className="text-fg-4" title="Dữ liệu nạp bằng import snapshot / backfill, chưa qua clean_and_store_task">
                       Chưa chạy pipeline làm sạch
                     </span>
                   )}
@@ -260,7 +260,7 @@ function QualityPanel() {
           </tbody>
         </table>
       )}
-      <p className="px-5 py-3 text-xs text-slate-500">
+      <p className="px-5 py-3 text-xs text-fg-4">
         Nến kỳ vọng tính theo lịch thứ 2–6 cho cổ phiếu (chưa trừ ngày lễ Việt Nam, nên ngày lễ hiện là “thiếu”) và theo lịch liên tục cho crypto.
         “Đo lại”: chạy lại 4 bước làm sạch trên toàn bộ dữ liệu thô để lấy số liệu (scripts/audit_cleaning.py), không ghi đè dữ liệu đã khóa cho thí nghiệm; outlier ở cột này tính trên mức giá như pipeline gốc.
       </p>
@@ -281,7 +281,7 @@ function PipelineCheckCell({ check }: { check: PipelineCheck }) {
         {check.passed ? <Badge tone="green">Đạt</Badge> : <Badge tone="amber">Có outlier</Badge>}
         {audit && <Badge tone="slate">Đo lại</Badge>}
       </span>
-      <span className="text-slate-300">
+      <span className="text-fg-2">
         trùng {d.duplicates_removed ?? 0} · điền {d.missing_filled ?? 0} · outlier {d.outliers_flagged ?? 0}
       </span>
     </span>
@@ -319,7 +319,7 @@ function OperationsPanel() {
       actions={<button className="btn-secondary" onClick={load}>Làm mới</button>}
     >
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <span className="text-slate-400">Inference API:</span>
+        <span className="text-fg-3">Inference API:</span>
         {loading ? (
           <Badge tone="slate">đang kiểm tra…</Badge>
         ) : health ? (
@@ -351,10 +351,10 @@ function OperationsPanel() {
             <tbody>
               {jobs.map((j, i) => (
                 <tr key={`${j.started_at}-${i}`}>
-                  <td className="font-mono text-xs text-slate-400">{formatDate(j.started_at, true)}</td>
+                  <td className="font-mono text-xs text-fg-3">{formatDate(j.started_at, true)}</td>
                   <td>{j.job_type === "ingest" ? "Thu thập" : j.job_type === "clean" ? "Làm sạch" : j.job_type}</td>
                   <td className="font-mono text-xs">{j.job_name}</td>
-                  <td className="font-semibold text-white">{j.ticker ?? "—"}</td>
+                  <td className="font-semibold text-fg">{j.ticker ?? "—"}</td>
                   <td>{j.timeframe ?? "—"}</td>
                   <td><Badge tone={statusTone(j.status)}>{j.status}</Badge></td>
                   <td className="text-right font-mono">{j.duration_ms === null ? "—" : `${formatNum(j.duration_ms, 0)} ms`}</td>

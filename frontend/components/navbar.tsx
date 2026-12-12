@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LineChart } from "lucide-react";
+import { LineChart, Moon, Sun } from "lucide-react";
+import { setTheme, useTheme } from "@/lib/theme";
 
 /** Header from the team mockup: slate bar, links with a growing blue underline. */
 const LINKS = [
@@ -16,11 +17,13 @@ const LINKS = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const theme = useTheme();
+  const next = theme === "dark" ? "light" : "dark";
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-line bg-panel">
       <div className="mx-auto flex max-w-[1400px] items-center gap-6 overflow-x-auto px-5">
-        <Link href="/" className="flex shrink-0 items-center gap-2 py-4 text-lg font-bold text-white">
+        <Link href="/" className="flex shrink-0 items-center gap-2 py-4 text-lg font-bold text-fg">
           <LineChart className="h-6 w-6 text-accentSoft" />
           <span>Tiền số &amp; Cổ phiếu</span>
         </Link>
@@ -31,6 +34,15 @@ export default function Navbar() {
             </Link>
           ))}
         </nav>
+        <button
+          type="button"
+          onClick={() => setTheme(next)}
+          className="ml-auto shrink-0 rounded p-2 text-muted transition-colors hover:bg-inset hover:text-fg"
+          title={next === "light" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+          aria-label={next === "light" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+        >
+          {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+        </button>
       </div>
     </header>
   );

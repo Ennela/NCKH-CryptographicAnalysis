@@ -4,10 +4,52 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Design tokens from the team mockup (frontend-hieu: "HTML & CSS demo/index.css"). */
+/*
+ * Theme tokens as RGB triplets (consumed by tailwind.config.js).
+ * `.dark` reproduces the team mockup (frontend-hieu: "HTML & CSS demo/index.css");
+ * `:root` is the light theme used for printed report screenshots.
+ */
+:root {
+  color-scheme: light;
+  --page: 241 245 249; /* slate-100 */
+  --panel: 255 255 255;
+  --inset: 248 250 252; /* slate-50 */
+  --line: 203 213 225; /* slate-300 */
+  --muted: 71 85 105; /* slate-600 */
+  --fg: 15 23 42; /* slate-900 */
+  --fg-2: 51 65 85; /* slate-700 */
+  --fg-3: 71 85 105; /* slate-600 */
+  --fg-4: 100 116 139; /* slate-500 */
+  --accent-soft: 37 99 235; /* blue-600 */
+  --forecast: 217 119 6; /* amber-600 */
+  --up: 5 150 105; /* emerald-600 */
+  --down: 225 29 72; /* rose-600 */
+  --scrollbar-track: 241 245 249;
+  --scrollbar-thumb: 148 163 184;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: 15 23 42; /* #0F172A */
+  --panel: 30 41 59; /* #1E293B */
+  --inset: 23 32 51; /* #172033 */
+  --line: 71 85 105; /* #475569 */
+  --muted: 195 194 194; /* #C3C2C2 */
+  --fg: 255 255 255;
+  --fg-2: 203 213 225; /* slate-300 */
+  --fg-3: 148 163 184; /* slate-400 */
+  --fg-4: 100 116 139; /* slate-500 */
+  --accent-soft: 59 130 246; /* #3B82F6 */
+  --forecast: 245 158 11; /* #F59E0B */
+  --up: 16 185 129; /* #10B981 */
+  --down: 244 63 94; /* #F43F5E */
+  --scrollbar-track: 15 23 42;
+  --scrollbar-thumb: 71 85 105;
+}
+
 body {
-  background-color: #0f172a;
-  color: #f8fafc;
+  background-color: rgb(var(--page));
+  color: rgb(var(--fg));
   font-family: "Inter", Arial, sans-serif;
   overflow-x: hidden;
 }
@@ -20,31 +62,31 @@ body {
 
   /* .box1: inset metric row that highlights its border on hover */
   .metric-box {
-    @apply rounded-[5px] border border-line bg-page px-3 py-2.5 shadow-[0_5px_20px_rgba(0,0,0,0.25)] transition-colors hover:border-accentSoft;
+    @apply rounded-[5px] border border-line bg-page px-3 py-2.5 shadow-[0_2px_8px_rgba(15,23,42,0.06)] dark:shadow-[0_5px_20px_rgba(0,0,0,0.25)] transition-colors hover:border-accentSoft;
   }
 
   /* select in the mockup: 42px, slate-600 border, dark fill, blue on hover */
   .field-select {
-    @apply h-[42px] w-full rounded-lg border border-line bg-page px-3 text-sm text-white outline-none transition-colors hover:border-accentSoft focus:border-accentSoft disabled:text-slate-500;
+    @apply h-[42px] w-full rounded-lg border border-line bg-page px-3 text-sm text-fg outline-none transition-colors hover:border-accentSoft focus:border-accentSoft disabled:text-fg-4;
   }
 
   /* button in the mockup: blue, lifts 2px on hover */
   .btn-primary {
-    @apply inline-flex h-[42px] items-center justify-center gap-2 rounded px-5 text-sm font-semibold text-white transition duration-300 bg-accent hover:-translate-y-0.5 hover:bg-accentHover disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400;
+    @apply inline-flex h-[42px] items-center justify-center gap-2 rounded px-5 text-sm font-semibold text-white transition duration-300 bg-accent hover:-translate-y-0.5 hover:bg-accentHover disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 dark:disabled:bg-slate-700 dark:disabled:text-slate-400;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center gap-1.5 rounded border border-line bg-page px-3 py-1.5 text-xs text-slate-300 transition-colors hover:border-accentSoft hover:text-white;
+    @apply inline-flex items-center gap-1.5 rounded border border-line bg-page px-3 py-1.5 text-xs text-fg-2 transition-colors hover:border-accentSoft hover:text-fg;
   }
 
   .data-table {
     @apply w-full border-collapse text-left text-sm;
   }
   .data-table th {
-    @apply border-b border-line bg-inset px-4 py-3 text-xs font-semibold uppercase tracking-wider text-slate-400;
+    @apply border-b border-line bg-inset px-4 py-3 text-xs font-semibold uppercase tracking-wider text-fg-3;
   }
   .data-table td {
-    @apply border-b border-line/40 px-4 py-2.5 text-slate-300;
+    @apply border-b border-line/40 px-4 py-2.5 text-fg-2;
   }
   .data-table tbody tr {
     @apply transition-colors hover:bg-inset;
@@ -52,7 +94,7 @@ body {
 
   /* header a::after in the mockup: blue underline grows on hover / active */
   .nav-link {
-    @apply relative whitespace-nowrap px-3 py-5 text-[15px] text-muted transition-colors duration-300 hover:text-white;
+    @apply relative whitespace-nowrap px-3 py-5 text-[15px] text-muted transition-colors duration-300 hover:text-fg;
   }
   .nav-link::after {
     content: "";
@@ -63,7 +105,7 @@ body {
     @apply w-full;
   }
   .nav-link[data-active="true"] {
-    @apply text-white;
+    @apply text-fg;
   }
 }
 
@@ -72,10 +114,10 @@ body {
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: rgb(var(--scrollbar-track));
 }
 ::-webkit-scrollbar-thumb {
-  background: #475569;
+  background: rgb(var(--scrollbar-thumb));
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {

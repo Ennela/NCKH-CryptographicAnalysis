@@ -1,6 +1,6 @@
 "use client";
 
-import EChart, { CHART_THEME } from "@/components/echart";
+import EChart, { useChartTheme } from "@/components/echart";
 
 export interface PricePoint {
   label: string;
@@ -12,6 +12,8 @@ export interface PricePoint {
  * the model forecast as a dashed amber line that starts at the last close.
  */
 export default function ForecastChart({ history, forecast }: { history: PricePoint[]; forecast: PricePoint[] }) {
+  const CHART_THEME = useChartTheme();
+  const c = CHART_THEME.colors;
   const labels = [...history.map((p) => p.label), ...forecast.map((p) => p.label)];
   const actual = [...history.map((p) => p.value), ...forecast.map(() => null)];
   const predicted: (number | null)[] = history.map(() => null);
@@ -41,7 +43,7 @@ export default function ForecastChart({ history, forecast }: { history: PricePoi
     },
     dataZoom: [
       { type: "inside", start: 55, end: 100 },
-      { type: "slider", start: 55, end: 100, bottom: 16, height: 22, textStyle: { color: "#94A3B8" }, borderColor: "#475569" },
+      { type: "slider", start: 55, end: 100, bottom: 16, height: 22, textStyle: { color: c.label }, borderColor: c.axis },
     ],
     series: [
       {
@@ -49,9 +51,9 @@ export default function ForecastChart({ history, forecast }: { history: PricePoi
         type: "line",
         data: actual,
         showSymbol: false,
-        lineStyle: { color: "#3B82F6", width: 2 },
-        itemStyle: { color: "#3B82F6" },
-        areaStyle: { color: "rgba(59,130,246,0.08)" },
+        lineStyle: { color: c.blue, width: 2 },
+        itemStyle: { color: c.blue },
+        areaStyle: { color: c.blueArea },
       },
       {
         name: "Giá AI dự báo",
@@ -60,8 +62,8 @@ export default function ForecastChart({ history, forecast }: { history: PricePoi
         showSymbol: true,
         symbolSize: 6,
         connectNulls: false,
-        lineStyle: { color: "#F59E0B", width: 2.5, type: "dashed" },
-        itemStyle: { color: "#F59E0B" },
+        lineStyle: { color: c.amber, width: 2.5, type: "dashed" },
+        itemStyle: { color: c.amber },
       },
     ],
   };
@@ -72,7 +74,7 @@ export default function ForecastChart({ history, forecast }: { history: PricePoi
 /** HTML legend identical to the mockup's `.legend` block. */
 export function ForecastLegend() {
   return (
-    <div className="flex w-fit items-center gap-5 rounded-lg bg-inset px-4 py-3 text-sm text-slate-300">
+    <div className="flex w-fit items-center gap-5 rounded-lg bg-inset px-4 py-3 text-sm text-fg-2">
       <span className="flex items-center gap-2">
         <span className="inline-block h-[3px] w-7 rounded bg-accentSoft" /> Giá thực tế
       </span>
